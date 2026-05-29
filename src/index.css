@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@theme {
+  --color-regal-blue: #1f3540;
+}
+*{
+  margin: 0;
+  padding: 0;
+}
+#reset-button{
+  margin-top: 15px;
+}
+#board{
+  margin-top: 10px;
+}
