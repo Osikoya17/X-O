@@ -1,21 +1,22 @@
 import React from 'react';
 import circle_icon from '../assets/O.png';
-import x_icon from '../assets/X.png';
+import x_icon from '../assets/x.png';
 
-let data = ['', '', '', '', '', '', '', '', ''];
 const TicToe = () => {
   const [count, setCount] = React.useState(0);
   const [lock, setLock] = React.useState(false);
   const titleRef = React.useRef(null);
+  const dataRef = React.useRef(['', '', '', '', '', '', '', '', '']);
   const toggle = (e, num) => {
     if (lock) return;
+    if (dataRef.current[num] !== '') return;
     if (count % 2 === 0) {
       e.target.innerHTML = `<img src=${x_icon} alt="x" className="w-10 h-10 "/>`;
-      data[num] = 'x';
+      dataRef.current[num] = 'x';
       setCount(count + 1);
     } else {
       e.target.innerHTML = `<img src=${circle_icon} alt="o" className="w-10 h-10"/>`;
-      data[num] = 'o';
+      dataRef.current[num] = 'o';
       setCount(count + 1);
     }
     checkWin();
@@ -30,6 +31,7 @@ const TicToe = () => {
     // alert(`${count % 2 === 0 ? 'X' : 'O'} wins!`);
   };
   const checkWin = () => {
+    const data = dataRef.current;
     if (data[0] === data[1] && data[1] === data[2] && data[2] !== '') {
       won(data[2]);
     } else if (data[3] === data[4] && data[4] === data[5] && data[5] !== '') {
@@ -49,9 +51,9 @@ const TicToe = () => {
     }
   };
   const reset = () => {
-    console.log('hello');
     setLock(false);
-    data = ['', '', '', '', '', '', '', '', ''];
+    setCount(0);
+    dataRef.current = ['', '', '', '', '', '', '', '', ''];
     titleRef.current.innerHTML = 'X & O';
     const boxes = document.querySelectorAll('.cursor-pointer');
     boxes.forEach((box) => {

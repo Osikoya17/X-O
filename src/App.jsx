@@ -1,4 +1,3 @@
-import React from 'react';
 import TicToe from './Components/TicToe/TicToe';
 
 const App = () => {
